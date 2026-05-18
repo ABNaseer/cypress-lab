@@ -78,4 +78,4 @@ cypress/support
 
 # Difficulty Faced
 
-Not many, one specific difficulty was faced in assertions.cy.js where unlike Selenium webdriver, the DOM update of "Epic Sadface" being removed wasn't being detected by the ".exists()" function, instead I used .not_visible() as a work around.
+A difficulty I faced was handling negative assertions. Initially, I tried checking elements using existence checks, later, I learned that assertions like `should('not.exist')` and `should('not.be.visible')` behave differently depending on whether an element is removed from the DOM or just hidden. I also used `cy.contains()` for text-based checks instead of relying only on CSS selectors so it can reliably detect changes.
